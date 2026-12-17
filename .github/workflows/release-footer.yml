@@ -1,0 +1,45 @@
+name: Release footer
+
+# Shared by the Optimatika repositories: each calls it from its own workflow when a release is
+# published. It adds the footer in .github/release-footer.md (in this repository) to the release's
+# notes, unless they already link to the subscription. Dependabot and Renovate copy release notes
+# into the pull requests they open, so the footer goes with every upgrade.
+#
+# The calling workflow, .github/workflows/release-footer.yml in each repository:
+#
+#   on:
+#     release:
+#       types: [published]
+#   permissions:
+#     contents: write
+#   jobs:
+#     footer:
+#       uses: optimatika/.github/.github/workflows/release-footer.yml@master
+
+on:
+  workflow_call:
+
+jobs:
+  footer:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: optimatika/.github
+          sparse-checkout: .github/release-footer.md
+          sparse-checkout-cone-mode: false
+      - name: Add the footer to the release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release view "$TAG" --json body --jq .body > notes.md
+          if grep -qF "optimatika.se/subscription" notes.md; then
+            echo "The notes already have the footer."
+            exit 0
+          fi
+          { printf '\n\n---\n\n'; cat .github/release-footer.md; } >> notes.md
+          gh release edit "$TAG" --notes-file notes.md

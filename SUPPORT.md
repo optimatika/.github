@@ -38,10 +38,10 @@ size of the business, and whether or not it makes money yet. If your own code is
 keeping closed, the code it builds on is worth paying for. Someone pays for ojAlgo's
 development and maintenance; otherwise you leave that to others.
 
-[Optimatika](https://www.optimatika.se/support/), the company behind ojAlgo, sells it as a
+[Optimatika](https://www.optimatika.se/support/?utm_source=github-support), the company behind ojAlgo, sells it as a
 subscription: private questions and answers, with a response time. Support is answers – it
 never includes writing code, not even bug fixes. Every case starts with the
-[contact form](https://www.optimatika.se/contact/). The response time applies to cases
+[contact form](https://www.optimatika.se/contact/?utm_source=github-support). The response time applies to cases
 started there, not to questions asked here.
 
 ## Something looks like a security problem?

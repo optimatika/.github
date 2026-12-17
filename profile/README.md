@@ -21,11 +21,11 @@ as *ojAlgo*.
 When a model needs more solving power, run the same model on a best-of-breed
 suite of solvers. The Optimisation Service is a container you deploy in your own
 cloud or cluster, or try on the public shared instance; your Java code talks to it
-through a small client with no native code. [Learn more](https://www.optimatika.se/optimisation-service/).
+through a small client with no native code. [Learn more](https://www.optimatika.se/optimisation-service/?utm_source=github-profile).
 
 ## Support
 
 Open source both ways: bugs are welcome from anyone, and questions are answered
 for those who contribute something. If ojAlgo is part of your business, pay for
 support instead – private answers from the people who wrote it, through one
-[subscription](https://www.optimatika.se/subscription/).
+[subscription](https://www.optimatika.se/subscription/?utm_source=github-profile).

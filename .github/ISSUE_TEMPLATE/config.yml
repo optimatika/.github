@@ -13,5 +13,5 @@ contact_links:
     about: Answered for those who contribute something — say what, or link your open source project.
 
   - name: Commercial support
-    url: https://www.optimatika.se/contact/
+    url: https://www.optimatika.se/contact/?utm_source=github-issues
     about: Is ojAlgo part of your business? Support cases start here.
